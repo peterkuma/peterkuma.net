@@ -1,4 +1,4 @@
-{% assign docs = site.article | concat: site.presentation | concat: site.poster | concat: site.thesis | concat: site.lecture | concat: site.report %}
+{%- assign docs = site.pages | where: "layout","paper" -%}
 
 {% for item in site.data.science limit:include.n %}
 	{%- if include.type and item.type != include.type -%}
@@ -8,13 +8,13 @@
 		{%- if item.title -%}
 			{{- item.title -}}
 		{%- else -%}
-			{%- for x in docs -%}
-				{%- capture y -%}_{{ item.type }}/{{ item.name }}/index.md{%- endcapture -%}
-				{%- if x.path == y -%}
-					{%- if x.title_html -%}
-						{{- x.title_html -}}
+			{%- for doc in docs -%}
+				{%- capture name -%}{{ doc.dir | split: '/' | slice: -1 }}{%- endcapture -%}
+				{%- if doc.document == item.type and name == item.name -%}
+					{%- if doc.title_html -%}
+						{{- doc.title_html -}}
 					{%- else -%}
-						{{- x.title -}}
+						{{- doc.title -}}
 					{%- endif -%}
 				{%- endif -%}
 			{%- endfor -%}
@@ -24,10 +24,10 @@
 		{%- if item.oa -%}
 			yes
 		{%- else -%}
-			{%- for x in docs -%}
-				{%- capture y -%}_{{ item.type }}/{{ item.name }}/index.md{%- endcapture -%}
-				{%- if x.path == y -%}
-					{%- if x.license == 'CC BY 4.0' or x.license == 'CC BY-NC 4.0' or x.license == 'CC BY-NC-ND 4.0' %}yes{%- endif -%}
+			{%- for doc in docs -%}
+			    {%- capture name -%}{{ doc.dir | split: '/' | slice: -1 }}{%- endcapture -%}
+				{%- if doc.document == item.type and name == item.name -%}
+					{%- if doc.license == 'CC BY 4.0' or doc.license == 'CC BY-NC 4.0' or doc.license == 'CC BY-NC-ND 4.0' %}yes{%- endif -%}
 				{%- endif -%}
 			{%- endfor -%}
 		{%- endif -%}
@@ -36,9 +36,11 @@
 		{%- if item.date -%}
 			{{ item.date | date: "%Y" }}
 		{%- else -%}
-			{%- for x in docs -%}
-				{%- capture y -%}_{{ item.type }}/{{ item.name }}/index.md{%- endcapture -%}
-				{%- if x.path == y -%}{{ x.date | date: "%Y" }}{%- endif -%}
+			{%- for doc in docs -%}
+			    {%- capture name -%}{{ doc.dir | split: '/' | slice: -1 }}{%- endcapture -%}
+				{%- if doc.document == item.type and name == item.name -%}
+				    {{ doc.date | date: "%Y" }}
+				{%- endif -%}
 			{%- endfor -%}
 		{%- endif -%}
 	{%- endcapture -%}

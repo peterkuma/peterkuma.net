@@ -1,11 +1,6 @@
 url: https://peterkuma.net
-collections:
-  - article
-  - presentation
-  - poster
-  - thesis
-  - lecture
-  - report
+ignore:
+  - dist
 plugins:
   - jekyll-sitemap
 cite_styles: [APA, Harvard, Chicago, AGU, AMetSoc, Copernicus]
