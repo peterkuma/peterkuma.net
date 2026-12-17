@@ -77,11 +77,16 @@ note: manuscript submitted for publication
 submitted: 2026-09-17
 archive: Zenodo
 archive_url: https://zenodo.org/records/22813644
-doi: 10.5281/zenodo.22813644
-date: 2026-09-17
-file: "Nikulin et al. (2026), Evaluation of historical simulations in the HCLIM43-ALADIN regional climate downscaling ensemble over Europe in the EURO-CORDEX-CMIP6 framework (submitted 2026-09-17).pdf"
+journal: EGUsphere
+pages:
+  - 1
+  - 42
+volume: 2026
+doi: 10.5194/egusphere-2026-5667
+date: 2026-12-17
+file: "Nikulin et al. (2026), Evaluation of historical simulations in the HCLIM43-ALADIN regional climate downscaling ensemble over Europe in the EURO-CORDEX-CMIP6 framework (preprint 2026-12-17).pdf"
 file_size: 10645035
-supplement: "Supplementary information (submitted 2026-09-17).pdf"
+supplement: "Supplementary information (preprint 2026-12-17).pdf"
 doc_image: doc.png
 license: CC BY 4.0
 supplementary_code: https://github.com/peterkuma/hclim-evaluation-2026
